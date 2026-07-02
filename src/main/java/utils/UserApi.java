@@ -20,6 +20,18 @@ public class UserApi {
             return response.then().extract().path("accessToken");
         }
 
+    @Step("Авторизация пользователя через API")
+    public static String loginUser(String email, String password) {
+        RestAssured.baseURI = BASE_URL;
+
+        Response response = given()
+                .header("Content-type", "application/json")
+                .body(new User(email, password, null))
+                .post("/api/auth/login");
+
+        return response.then().extract().path("accessToken");
+    }
+
         @Step("Удалить пользователя через API")
         public static void deleteUser(String accessToken) {
             RestAssured.baseURI = BASE_URL;

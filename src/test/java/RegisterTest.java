@@ -3,10 +3,14 @@ import pages.LoginPage;
 import pages.MainPage;
 import pages.RegisterPage;
 import utils.RandomData;
+import org.junit.After;
+import utils.UserApi;
 
 import static org.junit.Assert.assertTrue;
 
 public class RegisterTest extends BaseTest {
+
+     private String accessToken;
 
         @Test
         public void successfulRegistrationTest() {
@@ -29,7 +33,7 @@ public class RegisterTest extends BaseTest {
 
             loginPage.waitForLoginPage();
 
-            System.out.println(driver.getCurrentUrl());
+            accessToken = UserApi.loginUser(email, "123456");
 
             assertTrue(driver.getCurrentUrl().contains("login"));
         }
@@ -55,4 +59,11 @@ public class RegisterTest extends BaseTest {
 
             assertTrue(registerPage.getErrorText().contains("Некорректный пароль"));
         }
+
+    @After
+    public void deleteUser() {
+        if (accessToken != null) {
+            UserApi.deleteUser(accessToken);
+        }
+    }
     }
